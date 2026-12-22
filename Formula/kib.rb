@@ -6,23 +6,23 @@ class Kib < Formula
   # kib.sh writes the versions and the checksums below.
   on_macos do
     on_intel do
-      url "https://github.com/pszymkowiak/kib/releases/download/v0.5.65/kib-0.5.65-darwin-amd64.tar.gz"
-      sha256 "2476ddc68a01d1a45299e0a1d9353b0e3b9ceb589a60a3c1c2052dfa2ece862a"
+      url "https://github.com/pszymkowiak/kib/releases/download/v0.5.66/kib-0.5.66-darwin-amd64.tar.gz"
+      sha256 "4bd452b011bbe41480bc00e948886d23cdd770bd1fae72358c519604290159d2"
     end
     on_arm do
-      url "https://github.com/pszymkowiak/kib/releases/download/v0.5.65/kib-0.5.65-darwin-arm64.tar.gz"
-      sha256 "ce57e9d06f7c838b87a79cc22e19afe49c3ef2ba432fa44d2cd2414e2b2cecc8"
+      url "https://github.com/pszymkowiak/kib/releases/download/v0.5.66/kib-0.5.66-darwin-arm64.tar.gz"
+      sha256 "30c9019721ce86dbcedbf95bac2280d0b07bca60e647e9e8cfb90abc2ba527a9"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/pszymkowiak/kib/releases/download/v0.5.65/kib-0.5.65-linux-amd64.tar.gz"
-      sha256 "f8522ab4c9557e3c98e51a2c1a8c6cfb21a1b1df6f6d91514de116e54fd6a3d5"
+      url "https://github.com/pszymkowiak/kib/releases/download/v0.5.66/kib-0.5.66-linux-amd64.tar.gz"
+      sha256 "7ce40752c67d87241f13ef3ad60ca1e7ad940825bb98b0d0282e6a27013b7816"
     end
     on_arm do
-      url "https://github.com/pszymkowiak/kib/releases/download/v0.5.65/kib-0.5.65-linux-arm64.tar.gz"
-      sha256 "006696d8b6ab4fbdd8b38aa7af4982ff6fc025c2678266f752c0bcae3c464172"
+      url "https://github.com/pszymkowiak/kib/releases/download/v0.5.66/kib-0.5.66-linux-arm64.tar.gz"
+      sha256 "37b3b1c7e22a93135cd948d4aa813d7c2a22525e725f5c221ae12801fced6e7d"
     end
   end
 
