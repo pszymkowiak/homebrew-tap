@@ -1,0 +1,60 @@
+name: kib
+# Brings the formula to kib's latest release, by itself: it reads the public release, so it needs
+# no secret and nothing from kib's own workflows. Run it by hand to have a release at once.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  HOMEBREW_NO_ANALYTICS: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+  DO_NOT_TRACK: 1
+
+jobs:
+  update:
+    if: github.event_name != 'push'
+    concurrency: kib-update
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: The latest release, its signature verified
+        id: kib
+        run: |
+          ./kib.sh
+          git diff --quiet || echo "new=1" >> "$GITHUB_OUTPUT"
+      - name: Install it before publishing it
+        if: steps.kib.outputs.new
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "kib $(sed -n 's|.*/v\([0-9.]*\)/.*|\1|p' Formula/kib.rb | head -1)"
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew tap pszymkowiak/tap "$PWD"
+          brew install pszymkowiak/tap/kib
+          brew test pszymkowiak/tap/kib
+      - if: steps.kib.outputs.new
+        run: git push
+
+  # A change made by hand: what is published here installs, on Linux and on macOS.
+  try:
+    if: ${{ !failure() && !cancelled() && github.event_name != 'schedule' }}
+    needs: update
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: |
+          [ -d /home/linuxbrew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install pszymkowiak/tap/kib
+          brew test pszymkowiak/tap/kib
+          kib version
